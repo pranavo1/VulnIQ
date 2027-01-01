@@ -1,57 +1,136 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ShieldCheck, Eye, EyeOff, ArrowRight } from 'lucide-react';
 
-import { ShieldCheck } from 'lucide-react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import PageLayout from '../layouts/PageLayout';
 
 export default function Login() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [message, setMessage] = useState('');
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    if (!email.trim() || !password.trim()) {
+      setMessage('Please enter your email and password.');
+      return;
+    }
+
+    setMessage(
+      'Your details have been entered. Authentication will be available after backend integration.'
+    );
+  };
+
   return (
-    <div className="min-h-screen bg-[#080d19]">
-      <Navbar />
-      <main className="flex min-h-[65vh] items-center justify-center px-5 py-12">
-        <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#101827] p-8">
-          <div className="mb-5 flex justify-center">
-            <ShieldCheck size={42} className="text-cyan-400" />
+    <PageLayout>
+      <section className="mx-auto max-w-md py-8 md:py-12">
+        <div className="mb-8 text-center">
+          <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-black dark:bg-white">
+            <ShieldCheck className="text-white dark:text-black" size={25} />
           </div>
-          <h1 className="text-center text-2xl font-bold text-white">
+
+          <h1 className="text-3xl font-semibold tracking-tight">
             Welcome to VulnIQ
           </h1>
-          <p className="mt-2 text-center text-sm text-slate-400">
-            Sign in to your security workspace.
-          </p>
 
-          <form className="mt-8 space-y-5">
-            <div>
-              <label className="mb-2 block text-sm text-slate-300">Email</label>
-              <input
-                type="email"
-                placeholder="you@example.com"
-                className="w-full rounded-lg border border-white/10 bg-[#080d19] px-4 py-3 text-white outline-none focus:border-cyan-400"
-              />
-            </div>
-
-            <div>
-              <label className="mb-2 block text-sm text-slate-300">Password</label>
-              <input
-                type="password"
-                placeholder="Enter your password"
-                className="w-full rounded-lg border border-white/10 bg-[#080d19] px-4 py-3 text-white outline-none focus:border-cyan-400"
-              />
-            </div>
-
-            <button
-              type="button"
-              className="w-full rounded-lg bg-cyan-400 py-3 font-semibold text-slate-950"
-            >
-              Login UI Preview
-            </button>
-          </form>
-
-          <p className="mt-5 text-center text-xs text-slate-500">
-            Authentication is not connected yet.
+          <p className="mt-3 text-sm leading-6 text-gray-500">
+            Sign in to access your vulnerability intelligence workspace.
           </p>
         </div>
-      </main>
-      <Footer />
-    </div>
+
+        <form
+          onSubmit={handleSubmit}
+          className="rounded-lg border border-gray-200 p-6 dark:border-white/10"
+        >
+          <div className="mb-5">
+            <label
+              htmlFor="email"
+              className="mb-2 block text-sm font-medium"
+            >
+              Email address
+            </label>
+
+            <input
+              id="email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(event) => {
+                setEmail(event.target.value);
+                setMessage('');
+              }}
+              placeholder="you@example.com"
+              className="w-full rounded-md border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-gray-600 dark:border-white/20 dark:bg-white/5 dark:focus:border-white/60"
+            />
+          </div>
+
+          <div className="mb-6">
+            <label
+              htmlFor="password"
+              className="mb-2 block text-sm font-medium"
+            >
+              Password
+            </label>
+
+            <div className="relative">
+              <input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  setMessage('');
+                }}
+                placeholder="Enter your password"
+                className="w-full rounded-md border border-gray-300 bg-white px-4 py-3 pr-12 text-sm outline-none transition focus:border-gray-600 dark:border-white/20 dark:bg-white/5 dark:focus:border-white/60"
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword((previous) => !previous)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-900 dark:hover:text-white"
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="flex w-full items-center justify-center gap-2 rounded-md bg-black px-5 py-3 text-sm font-medium text-white transition hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200"
+          >
+            Sign in
+            <ArrowRight size={16} />
+          </button>
+
+          {message && (
+            <p
+              role="status"
+              className="mt-4 rounded-md border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700 dark:border-white/10 dark:bg-white/5 dark:text-gray-300"
+            >
+              {message}
+            </p>
+          )}
+
+          <p className="mt-5 text-center text-xs text-gray-500">
+            Authentication is a planned backend integration.
+          </p>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-gray-500">
+          Return to{' '}
+          <Link
+            to="/"
+            className="font-medium text-gray-950 underline underline-offset-4 dark:text-white"
+          >
+            Home page
+          </Link>
+        </p>
+      </section>
+    </PageLayout>
   );
 }
